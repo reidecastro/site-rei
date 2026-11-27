@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ferramentas | Reinaldo de Castro</title>
+  <meta name="description" content="Minha coleção pessoal de sites e ferramentas online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    [hidden] { display: none !important; }
+    .t-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .t-bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .t-hero { padding: 48px 0 24px; }
+    .t-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.02em; color: var(--text-primary); margin: 0 0 8px; }
+    .t-hero p { color: var(--text-secondary); max-width: 56ch; margin: 0 0 24px; }
+    .t-search { position: relative; max-width: 560px; }
+    .t-search input { width: 100%; padding: 14px 52px 14px 46px; border: 1px solid var(--border); border-radius: 14px; font: inherit; color: var(--text-primary); background: var(--bg-surface); box-shadow: var(--shadow-sm); }
+    .t-search input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .t-search .ico { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .t-search kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 600 .75rem var(--font-body); color: var(--text-muted); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; background: var(--bg-main); }
+    .t-filters { position: sticky; top: 64px; z-index: 15; background: var(--bg-main); border-bottom: 1px solid var(--border); }
+    .t-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+    .t-chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; border: 1px solid var(--border); background: var(--bg-surface); border-radius: 999px; padding: 8px 14px; font: 600 .875rem var(--font-body); color: var(--text-secondary); cursor: pointer; }
+    .chip:hover { border-color: #BFDBFE; }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip small { opacity: .7; margin-left: 6px; font-weight: 600; }
+    .t-status { color: var(--text-muted); font-size: .875rem; padding: 14px 0 0; }
+    .t-cat { padding-top: 28px; }
+    .t-cat h2 { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin: 0 0 14px; }
+    .t-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .tool { position: relative; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+    .tool:hover { border-color: #BFDBFE; box-shadow: var(--shadow-md); }
+    .tool-link { display: flex; gap: 14px; align-items: center; padding: 14px 44px 14px 14px; color: inherit; text-decoration: none; border-radius: 14px; }
+    .tool-link:focus-visible, .fav:focus-visible, .chip:focus-visible, .t-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .logo { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font: 800 1.1rem var(--font-heading); color: var(--accent); overflow: hidden; }
+    .logo img { width: 26px; height: 26px; display: block; }
+    .tool b { display: block; font: 700 .95rem var(--font-heading); color: var(--text-primary); }
+    .tool span { display: block; font-size: .8125rem; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+    .fav { position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 1.1rem; line-height: 1; cursor: pointer; color: #CBD5E1; padding: 5px 6px; border-radius: 8px; }
+    .fav:hover { color: #F59E0B; }
+    .fav[aria-pressed="true"] { color: #F59E0B; }
+    .t-empty { text-align: center; color: var(--text-muted); padding: 72px 0; }
+    .t-foot { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .8125rem; }
+    @media (max-width: 520px) { .t-search kbd { display: none; } }
+  </style>
+</head>
+<body>
+
+  <header class="t-header">
+    <div class="container t-bar">
+      <a href="index.html" class="brand" aria-label="Reinaldo de Castro, voltar ao site">
+        <img src="assets/logo.png" alt="Reinaldo de Castro" class="brand-logo-img" decoding="async" />
+      </a>
+      <a href="index.html" class="btn btn-primary btn-sm t-back">Voltar ao site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="t-hero">
+      <div class="container">
+        <h1>Ferramentas</h1>
+        <p>Os sites e serviços online que uso no dia a dia, organizados por tipo. Marque com a estrela as que mais abre.</p>
+        <div class="t-search">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <input id="q" type="search" placeholder="Buscar por nome ou tipo, como “imagem” ou “seo”" aria-label="Buscar ferramentas" autocomplete="off" />
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+      </div>
+    </section>
+
+    <div class="t-filters">
+      <div class="container"><div class="t-chips" id="chips" role="group" aria-label="Filtrar por categoria"></div></div>
+    </div>
+
+    <div class="container">
+      <p class="t-status" id="status" aria-live="polite"></p>
+      <div id="list"></div>
+      <p class="t-empty" id="empty" hidden>Nenhuma ferramenta encontrada. Tente outra palavra ou escolha “Todas”.</p>
+      <p class="t-foot">Página de uso pessoal. Os links levam a sites de terceiros, que podem mudar de endereço ou de plano.</p>
+    </div>
+  </main>
+
+  <script>
+    const CATS = [
+      ['ia', '🤖', 'Inteligência artificial'],
+      ['design', '🎨', 'Imagens e design'],
+      ['video', '🎬', 'Vídeo e áudio'],
+      ['texto', '✍️', 'Texto e conteúdo'],
+      ['dev', '💻', 'Desenvolvimento'],
+      ['wp', '🧩', 'WordPress'],
+      ['mkt', '📈', 'Marketing e SEO'],
+      ['sites', '🔎', 'Análise de sites'],
+      ['leads', '🎯', 'Leads e prospecção'],
+      ['util', '🧰', 'Utilidades'],
+      ['meus', '🏠', 'Meus links']
+    ];
+
+    // nome, endereço, descrição curta, categoria. Para incluir uma ferramenta nova, copie uma linha.
+    const TOOLS = [
+      ['Claude', 'https://claude.ai', 'Assistente de IA para raciocínio, textos e código', 'ia'],
+      ['Gemini', 'https://gemini.google.com', 'IA do Google, forte em multimodal e integrada ao Google', 'ia'],
+      ['ChatGPT', 'https://chatgpt.com', 'Assistente de IA da OpenAI', 'ia'],
+      ['Perplexity', 'https://www.perplexity.ai', 'Busca com IA que responde citando as fontes', 'ia'],
+      ['NotebookLM', 'https://notebooklm.google.com', 'Pergunte e resuma a partir dos seus próprios documentos', 'ia'],
+      ['Hugging Face', 'https://huggingface.co', 'Modelos e demos de IA abertos para testar', 'ia'],
+      ['Ideogram', 'https://ideogram.ai', 'Gerador de imagens por IA, bom com texto dentro da imagem', 'ia'],
+      ['Leonardo AI', 'https://leonardo.ai', 'Geração de imagens por IA com controle de estilo', 'ia'],
+
+      ['Remove.bg', 'https://www.remove.bg/pt-br', 'Remove o fundo de imagens de forma automática', 'design'],
+      ['Canva', 'https://www.canva.com', 'Design de posts, apresentações e peças gráficas', 'design'],
+      ['Figma', 'https://www.figma.com', 'Design de interfaces e protótipos', 'design'],
+      ['Photopea', 'https://www.photopea.com', 'Editor no estilo Photoshop direto no navegador', 'design'],
+      ['Squoosh', 'https://squoosh.app', 'Comprime e converte imagens com comparação visual', 'design'],
+      ['TinyPNG', 'https://tinypng.com', 'Reduz o peso de PNG e JPG sem perda visível', 'design'],
+      ['Unsplash', 'https://unsplash.com', 'Fotos gratuitas de alta qualidade', 'design'],
+      ['Pexels', 'https://www.pexels.com/pt-br/', 'Banco de imagens e vídeos gratuitos', 'design'],
+      ['Freepik', 'https://br.freepik.com', 'Banco de imagens, vetores e PSDs', 'design'],
+      ['Pixabay', 'https://pixabay.com/pt/', 'Imagens, vetores e vídeos livres de royalties', 'design'],
+      ['Flaticon', 'https://www.flaticon.com', 'Ícones em vários formatos e estilos', 'design'],
+      ['Coolors', 'https://coolors.co', 'Gerador de paletas de cores', 'design'],
+      ['Google Fonts', 'https://fonts.google.com', 'Fontes gratuitas para sites e peças', 'design'],
+
+      ['Clipchamp', 'https://app.clipchamp.com', 'Editor de vídeo online', 'video'],
+      ['CapCut', 'https://www.capcut.com', 'Edição de vídeos curtos com modelos e legendas', 'video'],
+      ['TTSMP3', 'https://ttsmp3.com/text-to-speech/Brazilian%20Portuguese/', 'Converte texto em voz em português do Brasil', 'video'],
+      ['ElevenLabs', 'https://elevenlabs.io', 'Vozes realistas por IA para narração', 'video'],
+
+      ['Smodin', 'https://smodin.io/pt/automaticamente-reescreva-texto-em-portugues-gratuitamente', 'Reescritor de texto e spinner em português', 'texto'],
+      ['LanguageTool', 'https://languagetool.org/pt-BR', 'Corretor de gramática e estilo', 'texto'],
+      ['DeepL', 'https://www.deepl.com/translator', 'Tradutor de alta qualidade', 'texto'],
+      ['Notion', 'https://www.notion.so', 'Notas, tarefas e documentos organizados', 'texto'],
+
+      ['GitHub', 'https://github.com', 'Repositório de código-fonte e colaboração', 'dev'],
+      ['Vercel', 'https://vercel.com', 'Hospedagem e deploy de sites e apps', 'dev'],
+      ['Supabase', 'https://supabase.com', 'Banco de dados e autenticação como serviço', 'dev'],
+      ['Firebase', 'https://firebase.google.com', 'Login, banco de dados e hospedagem do Google', 'dev'],
+      ['Cloudflare', 'https://www.cloudflare.com', 'DNS, CDN e proteção para sites', 'dev'],
+      ['MDN Web Docs', 'https://developer.mozilla.org/pt-BR/', 'Referência de HTML, CSS e JavaScript', 'dev'],
+      ['Can I use', 'https://caniuse.com', 'Compatibilidade de recursos web nos navegadores', 'dev'],
+      ['Regex101', 'https://regex101.com', 'Testa e explica expressões regulares', 'dev'],
+      ['CodePen', 'https://codepen.io', 'Teste rápido de HTML, CSS e JS no navegador', 'dev'],
+      ['Tailwind CSS', 'https://tailwindcss.com', 'Documentação do framework de CSS utilitário', 'dev'],
+      ['Lucide', 'https://lucide.dev', 'Biblioteca de ícones em SVG', 'dev'],
+      ['BrasilAPI', 'https://brasilapi.com.br', 'API gratuita de CNPJ, CEP e outros dados do Brasil', 'dev'],
+
+      ['Plugins do WordPress', 'https://wordpress.org/plugins/', 'Repositório oficial de plugins', 'wp'],
+      ['IsItWP', 'https://www.isitwp.com', 'Descobre o tema e os plugins de um site WordPress', 'wp'],
+
+      ['Search Console', 'https://search.google.com/search-console', 'Desempenho e indexação de um site no Google', 'mkt'],
+      ['Google Analytics', 'https://analytics.google.com', 'Métricas de visitas e comportamento', 'mkt'],
+      ['Google Trends', 'https://trends.google.com', 'Evolução das buscas por assunto e região', 'mkt'],
+      ['PageSpeed Insights', 'https://pagespeed.web.dev', 'Mede velocidade e qualidade de uma página', 'mkt'],
+      ['Perfil da Empresa no Google', 'https://business.google.com', 'Gerencia a ficha de negócios no Google e no Maps', 'mkt'],
+      ['Meta Business Suite', 'https://business.facebook.com', 'Páginas, anúncios e mensagens do Facebook e Instagram', 'mkt'],
+      ['Bitly', 'https://app.bitly.com', 'Encurtador de links com estatísticas', 'mkt'],
+      ['QR Code Monkey', 'https://www.qrcode-monkey.com', 'Gera QR codes personalizados', 'mkt'],
+
+      ['Who.is', 'https://who.is', 'Descobre o dono e os dados de registro de um domínio', 'sites'],
+      ['Site Confiável', 'https://www.siteconfiavel.com.br', 'Verifica a reputação de um site', 'sites'],
+      ['Responsively', 'https://responsively.app', 'Vê o site em vários tamanhos de tela ao mesmo tempo', 'sites'],
+      ['GTmetrix', 'https://gtmetrix.com', 'Análise detalhada de desempenho de sites', 'sites'],
+      ['BuiltWith', 'https://builtwith.com', 'Mostra as tecnologias usadas por um site', 'sites'],
+      ['Wayback Machine', 'https://web.archive.org', 'Versões antigas de sites arquivadas', 'sites'],
+      ['Registro.br', 'https://registro.br', 'Registro e consulta de domínios .br', 'sites'],
+
+      ['Serper', 'https://serper.dev', 'API de busca do Google usada nos scrapers', 'leads'],
+      ['Hunter', 'https://hunter.io', 'Encontra e-mails profissionais de empresas', 'leads'],
+      ['Google Maps', 'https://www.google.com/maps', 'Mapeia negócios por região', 'leads'],
+      ['LinkedIn', 'https://www.linkedin.com', 'Rede profissional para prospecção', 'leads'],
+
+      ['Convertio', 'https://convertio.co/pt/', 'Conversor de arquivos em diversas extensões', 'util'],
+      ['iLovePDF', 'https://www.ilovepdf.com/pt', 'Junta, divide e converte PDFs', 'util'],
+      ['Conversor de moedas', 'https://www.calculadoraonline.com.br/conversao-moeda', 'Calculadora e conversor de moedas', 'util'],
+
+      ['Meu site', 'https://reidecastro.github.io/site-rei/', 'Portfólio, serviços e planos', 'meus'],
+      ['WOLF Prospecção', 'https://scraper-b2b.streamlit.app', 'Scraper de leads B2B com CRM', 'meus'],
+      ['Meu GitHub', 'https://github.com/reidecastro', 'Repositórios dos meus projetos', 'meus']
+    ];
+
+    const $ = (s) => document.querySelector(s);
+    const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    let fav = new Set();
+    try { fav = new Set(JSON.parse(localStorage.getItem('tools:fav') || '[]')); } catch (e) {}
+    const saveFav = () => { try { localStorage.setItem('tools:fav', JSON.stringify([...fav])); } catch (e) {} };
+    let cat = 'all', query = '';
+
+    const list = $('#list');
+    list.innerHTML = CATS.map(([id, emoji, label]) => {
+      const items = TOOLS.filter((t) => t[3] === id).map(([name, url, desc]) => {
+        const host = new URL(url).hostname;
+        const text = norm(name + ' ' + desc + ' ' + label);
+        return `<article class="tool" data-cat="${id}" data-name="${name}" data-text="${text}">
+          <a class="tool-link" href="${url}" target="_blank" rel="noopener noreferrer">
+            <span class="logo"><img src="https://www.google.com/s2/favicons?domain=${host}&sz=64" alt="${name[0]}" loading="lazy" width="26" height="26" onerror="this.parentNode.textContent=this.alt"></span>
+            <span><b>${name}</b><span>${desc}</span></span>
+          </a>
+          <button class="fav" type="button" aria-label="Favoritar ${name}" aria-pressed="false">★</button>
+        </article>`;
+      }).join('');
+      return `<section class="t-cat" data-section="${id}"><h2>${emoji} ${label}</h2><div class="t-grid">${items}</div></section>`;
+    }).join('');
+
+    const chips = $('#chips');
+    const chipDefs = [['all', 'Todas', TOOLS.length], ['fav', '★ Favoritas', 0], ...CATS.map(([id, e, l]) => [id, e + ' ' + l, TOOLS.filter((t) => t[3] === id).length])];
+    chips.innerHTML = chipDefs.map(([id, label, n]) => `<button class="chip" type="button" data-cat="${id}" aria-pressed="${id === 'all'}">${label}<small>${n}</small></button>`).join('');
+
+    function apply() {
+      const q = norm(query.trim());
+      let shown = 0;
+      list.querySelectorAll('.tool').forEach((el) => {
+        const okCat = cat === 'all' || (cat === 'fav' ? fav.has(el.dataset.name) : el.dataset.cat === cat);
+        const ok = okCat && (!q || el.dataset.text.includes(q));
+        el.hidden = !ok;
+        if (ok) shown++;
+        const b = el.querySelector('.fav');
+        b.setAttribute('aria-pressed', fav.has(el.dataset.name));
+      });
+      list.querySelectorAll('.t-cat').forEach((s) => { s.hidden = !s.querySelector('.tool:not([hidden])'); });
+      chips.querySelector('[data-cat="fav"] small').textContent = fav.size;
+      $('#empty').hidden = shown > 0;
+      $('#status').textContent = shown + (shown === 1 ? ' ferramenta' : ' ferramentas');
+    }
+
+    chips.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      cat = b.dataset.cat;
+      chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b));
+      apply();
+    });
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('.fav'); if (!b) return;
+      const name = b.closest('.tool').dataset.name;
+      fav.has(name) ? fav.delete(name) : fav.add(name);
+      saveFav(); apply();
+    });
+    const input = $('#q');
+    input.addEventListener('input', () => { query = input.value; apply(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+      if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; query = ''; apply(); input.blur(); }
+    });
+    apply();
+  </script>
+</body>
+</html>
