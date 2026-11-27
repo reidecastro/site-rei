@@ -101,7 +101,9 @@
         <a href="#quem-somos" class="nav-link">Quem somos</a>
         <a href="#solucoes" class="nav-link">Serviços</a>
         <a href="#projetos" class="nav-link">Portfólio</a>
+        <a href="#casos" class="nav-link">Casos reais</a>
         <a href="#depoimentos" class="nav-link">Depoimentos</a>
+        <a href="#planos" class="nav-link">Planos</a>
         <a href="#contato" class="btn btn-primary btn-sm">Falar agora</a>
       </nav>
 
@@ -114,7 +116,7 @@
   </header>
 
   <main>
-    <!-- BLOCO 1: HERO (BANNER COLADO NO MENU + CTA PRINCIPAL EM DESTAQUE) -->
+    <!-- BLOCO 1: HERO -->
     <section class="hero" id="inicio">
       <div class="hero-full-banner-wrap">
         <img
@@ -122,6 +124,7 @@
           data-alt-ext="assets/hero-banner.jpg"
           alt="Sistemas web, automação e Inteligência Artificial para destravar operações em fundo azul royal com ondas geométricas"
           class="hero-full-banner-img"
+          fetchpriority="high"
           decoding="async"
         />
       </div>
@@ -202,7 +205,7 @@
       </div>
     </section>
 
-    <!-- BLOCO 3: SERVIÇOS (OS MAIS PEDIDOS) -->
+    <!-- BLOCO 3: SERVIÇOS -->
     <section class="section" id="solucoes">
       <div class="container">
         <div class="section-header">
@@ -232,6 +235,7 @@
               <li>Fluxos adaptados à sua rotina</li>
               <li>Visual claro e fácil de usar</li>
               <li>Pronto para evoluir por etapas</li>
+              <li>Já aplicado em operação real de terceirização</li>
             </ul>
           </article>
 
@@ -258,10 +262,10 @@
           <p>Imagem do projeto em cima e acesso direto ao passeio em vídeo no YouTube logo abaixo nos websites, além das peças gráficas do acervo.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos do portfólio">
-          <button class="filter-btn active" data-filter="all">Todos</button>
-          <button class="filter-btn" data-filter="web">Websites</button>
-          <button class="filter-btn" data-filter="design">Design Gráfico</button>
+        <div class="filter-bar" aria-label="Filtrar projetos do portfólio">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Websites</button>
+          <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">Design Gráfico</button>
         </div>
 
         <!-- SUB-BLOCO WEBSITES -->
@@ -282,7 +286,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/portfolio/adriane.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
               <div class="video-tour-bar">
                 <span class="tour-label">▶ Passeio no site (YouTube)</span>
@@ -304,7 +308,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/portfolio/bololo.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
               <div class="video-tour-bar">
                 <span class="tour-label">▶ Passeio no site (YouTube)</span>
@@ -326,7 +330,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/portfolio/emporio.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
               <div class="video-tour-bar">
                 <span class="tour-label">▶ Passeio no site (YouTube)</span>
@@ -348,7 +352,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/portfolio/prado.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
               <div class="video-tour-bar">
                 <span class="tour-label">▶ Passeio no site (YouTube)</span>
@@ -370,7 +374,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/portfolio/sorveteiro.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
               <div class="video-tour-bar">
                 <span class="tour-label">▶ Passeio no site (YouTube)</span>
@@ -392,7 +396,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/portfolio/suzan.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
               <div class="video-tour-bar">
                 <span class="tour-label">▶ Passeio no site (YouTube)</span>
@@ -420,7 +424,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/design/passo.png</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
             </article>
 
@@ -438,7 +442,7 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/design/fono.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
             </article>
 
@@ -456,7 +460,61 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="media-placeholder-box"><span>Verifique: assets/design/coxinha.jpg</span></div>
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="design">
+              <div class="project-top">
+                <span class="project-cat">Design Gráfico</span>
+                <span class="project-year">Acervo Real</span>
+              </div>
+              <h4>Bela Doces</h4>
+              <div class="media-slot media-slot--design">
+                <img
+                  src="assets/design/bela.jpg"
+                  data-alt-ext="assets/design/bela.png"
+                  alt="Peça de design gráfico do projeto Bela Doces"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="design">
+              <div class="project-top">
+                <span class="project-cat">Design Gráfico</span>
+                <span class="project-year">Acervo Real</span>
+              </div>
+              <h4>Salão Aguiar</h4>
+              <div class="media-slot media-slot--design">
+                <img
+                  src="assets/design/aguiar.jpg"
+                  data-alt-ext="assets/design/aguiar.png"
+                  alt="Peça de design gráfico do projeto Salão Aguiar"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="design">
+              <div class="project-top">
+                <span class="project-cat">Design Gráfico</span>
+                <span class="project-year">Acervo Real</span>
+              </div>
+              <h4>Personal D-Run</h4>
+              <div class="media-slot media-slot--design">
+                <img
+                  src="assets/design/drun.png"
+                  data-alt-ext="assets/design/drun.jpg"
+                  alt="Peça de design gráfico do projeto Personal D-Run"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
               </div>
             </article>
           </div>
@@ -464,8 +522,79 @@
       </div>
     </section>
 
-    <!-- BLOCO 5: DEPOIMENTOS -->
-    <section class="section" id="depoimentos">
+    <!-- CASO REAL: SISTEMAS -->
+    <section class="section" id="casos">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Casos reais</span>
+          <h2>Sistemas e aplicações desenvolvidas na prática</h2>
+          <p>Para a Wolf Terceirizações (porteiros para condomínios e vigias para obras), desenvolvi uma ferramenta de captação de leads B2B e um CRM para organizar contatos e acompanhamento comercial. A base é adaptável a outras empresas de serviços e terceirização, somada a outros projetos reais de sistemas e jogos.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card">
+            <div class="icon-box" aria-hidden="true">🎯</div>
+            <h3>Captação de leads</h3>
+            <p>Coleta e organiza empresas e contatos de um nicho e uma região, para a equipe comercial abordar com lista pronta.</p>
+          </article>
+          <article class="service-card">
+            <div class="icon-box" aria-hidden="true">🗂️</div>
+            <h3>CRM sob medida</h3>
+            <p>Cadastro, status de cada contato e acompanhamento do funil, sem planilhas soltas e sem perder follow-up.</p>
+          </article>
+          <article class="service-card featured">
+            <div class="card-tag">Adaptável</div>
+            <div class="icon-box" aria-hidden="true">🔁</div>
+            <h3>Pronto para o seu setor</h3>
+            <p>A estrutura já testada é ajustada ao seu processo, o que reduz prazo e custo frente a começar do zero.</p>
+          </article>
+        </div>
+
+        <div class="cases-gallery-grid">
+          <article class="case-card">
+            <div class="project-top">
+              <span class="project-cat">Caso 1</span>
+              <span class="project-year">B2B &amp; CRM</span>
+            </div>
+            <h3>Captação de Leads B2B e CRM (Wolf Terceirizações)</h3>
+            <div class="media-slot media-slot--web">
+              <img src="assets/casos/wolf-scraper.png" alt="Tela do gerador de leads B2B da Wolf, com busca, opções de enriquecimento e CRM" loading="lazy" decoding="async" />
+              <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
+            </div>
+            <p class="case-caption">Tela real da ferramenta de captação de leads e CRM</p>
+          </article>
+
+          <article class="case-card">
+            <div class="project-top">
+              <span class="project-cat">Caso 2</span>
+              <span class="project-year">Jogo Web</span>
+            </div>
+            <h3>Jogo North Tower Defense</h3>
+            <div class="media-slot media-slot--web">
+              <img src="assets/casos/tower.png" alt="Tela do jogo North Tower Defense desenvolvido na prática" loading="lazy" decoding="async" />
+              <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
+            </div>
+            <p class="case-caption">Jogo North Tower Defense</p>
+          </article>
+
+          <article class="case-card">
+            <div class="project-top">
+              <span class="project-cat">Caso 3</span>
+              <span class="project-year">Sistema</span>
+            </div>
+            <h3>Sistema Portaria Remota</h3>
+            <div class="media-slot media-slot--web">
+              <img src="assets/casos/portaria.png" alt="Tela do Sistema Portaria Remota" loading="lazy" decoding="async" />
+              <div class="media-placeholder-box"><span>Imagem indisponível no momento</span></div>
+            </div>
+            <p class="case-caption">Sistema Portaria Remota</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section bg-white" id="depoimentos">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Prova Social em Vídeo</span>
@@ -540,13 +669,45 @@
       </div>
     </section>
 
-    <!-- BLOCO 6: CONTATO -->
+    <!-- PLANOS MENSAIS -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Planos mensais</span>
+          <h2>Seu site e sistema sempre no ar e atualizados</h2>
+          <p>Projetos novos são orçados caso a caso. Para quem já tem site ou sistema, o acompanhamento mensal tem valor definido.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="service-card">
+            <h3>Manutenção</h3>
+            <p class="plan-price">a partir de R$ 150<span>/mês</span></p>
+            <ul class="check-list">
+              <li>Hospedagem e domínio monitorados</li>
+              <li>Correções e pequenos ajustes</li>
+              <li>Backup e suporte por WhatsApp</li>
+            </ul>
+          </article>
+          <article class="service-card featured">
+            <div class="card-tag">Mais completo</div>
+            <h3>Manutenção + Evolução</h3>
+            <p class="plan-price">a partir de R$ 300<span>/mês</span></p>
+            <ul class="check-list">
+              <li>Tudo do plano Manutenção</li>
+              <li>Atualização de conteúdo e novas seções</li>
+              <li>Melhorias contínuas e relatório simples</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
     <section class="section bg-white" id="contato">
       <div class="container contact-grid">
         <div class="contact-info">
           <span class="eyebrow">Contato</span>
           <h2>Pronto para destravar seu projeto?</h2>
-          <p>Chame direto no WhatsApp ou envie os detalhes pelo formulário para abrir o rascunho no Gmail.</p>
+          <p>Chame direto no WhatsApp ou envie os detalhes pelo formulário para abrir o rascunho no Gmail ou copiar o resumo.</p>
 
           <div class="direct-channels">
             <a href="https://wa.me/5519981859677?text=Ol%C3%A1%20Rei!%20Vim%20pelo%20seu%20site%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="channel-card whatsapp-highlight">
@@ -583,19 +744,32 @@
               <option value="Websites & Landing Pages">Websites &amp; Landing Pages</option>
               <option value="Sistemas CRM / SaaS">Sistemas CRM / SaaS</option>
               <option value="IA & Automação">IA &amp; Automação</option>
+              <option value="Plano mensal de manutenção">Plano mensal de manutenção</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="faixa">Faixa de investimento prevista</label>
+            <select id="faixa" name="faixa">
+              <option value="Ainda não sei">Ainda não sei</option>
+              <option value="Até R$ 1.500">Até R$ 1.500</option>
+              <option value="R$ 1.500 a R$ 5.000">R$ 1.500 a R$ 5.000</option>
+              <option value="Acima de R$ 5.000">Acima de R$ 5.000</option>
             </select>
           </div>
           <div class="form-group">
             <label for="mensagem">O que você precisa resolver?</label>
             <textarea id="mensagem" name="mensagem" rows="3" placeholder="Descreva brevemente sua necessidade..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-full">Preparar envio no Gmail →</button>
-          <p class="form-note" id="form-feedback">Abre seu cliente de e-mail/Gmail com a mensagem pronta.</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full">Preparar envio no Gmail →</button>
+            <button type="button" class="btn btn-secondary btn-full" id="copy-summary-btn">Copiar resumo do projeto</button>
+          </div>
+          <p class="form-note" id="form-feedback" role="status" aria-live="polite">Abre seu cliente de e-mail/Gmail com a mensagem pronta ou copia o texto.</p>
         </form>
       </div>
     </section>
 
-    <!-- BLOCO 7: PRIVACIDADE & LGPD -->
+    <!-- PRIVACIDADE & LGPD -->
     <section class="section" id="privacidade">
       <div class="container">
         <div class="section-header">
@@ -617,7 +791,9 @@
         <a href="#inicio">Topo</a>
         <a href="#solucoes">Serviços</a>
         <a href="#projetos">Portfólio</a>
+        <a href="#casos">Casos reais</a>
         <a href="#depoimentos">Depoimentos</a>
+        <a href="#planos">Planos</a>
         <a href="#privacidade">LGPD &amp; Privacidade</a>
         <a href="https://wa.me/5519981859677" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="mailto:reidecastro@gmail.com">reidecastro@gmail.com</a>

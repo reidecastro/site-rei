@@ -251,7 +251,7 @@ a {
 }
 
 /* =========================================================
-   HERO SECTION (COLADO NO MENU + TEXTO DIAGRAMADO)
+   HERO SECTION
    ========================================================= */
 .hero {
   padding: 0 0 56px;
@@ -496,7 +496,7 @@ a {
 }
 
 /* =========================================================
-   CARDS DE SERVIÇOS
+   CARDS DE SERVIÇOS & PLANOS MENSAIS
    ========================================================= */
 .cards-grid {
   display: grid;
@@ -570,6 +570,20 @@ a {
   margin-bottom: 18px;
 }
 
+.plan-price {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 4px 0 14px;
+}
+
+.plan-price span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .check-list {
   list-style: none;
   display: flex;
@@ -595,7 +609,7 @@ a {
 }
 
 /* =========================================================
-   PORTFÓLIO, GRADES, PASSEIO & DESIGN GRÁFICO UNIFORME
+   PORTFÓLIO, CASOS REAIS & MÍDIA UNIFORME
    ========================================================= */
 .filter-bar {
   display: flex;
@@ -647,14 +661,20 @@ a {
 }
 
 .portfolio-grid-2col,
-.portfolio-grid-3col {
+.portfolio-grid-3col,
+.cases-gallery-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
 }
 
-.project-card {
-  background: var(--bg-main);
+.cases-gallery-grid {
+  margin-top: 28px;
+}
+
+.project-card,
+.case-card {
+  background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -665,7 +685,8 @@ a {
   transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), border-color 0.22s ease;
 }
 
-.project-card:hover {
+.project-card:hover,
+.case-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: #CBD5E1;
@@ -675,6 +696,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .project-cat {
@@ -691,8 +713,14 @@ a {
   color: var(--text-muted);
 }
 
-.project-card h4 {
+.project-card h4,
+.case-card h3 {
   font-size: 1.06rem;
+}
+
+.case-caption {
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }
 
 .media-slot {
@@ -721,7 +749,8 @@ a {
   transition: transform 0.4s var(--ease-smooth);
 }
 
-.project-card:hover .media-slot img {
+.project-card:hover .media-slot img,
+.case-card:hover .media-slot img {
   transform: scale(1.03);
 }
 
@@ -754,7 +783,7 @@ a {
   gap: 10px;
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface);
+  background: var(--bg-main);
   border: 1px solid var(--border);
 }
 
@@ -791,7 +820,7 @@ a {
 }
 
 .testimonial-card {
-  background: var(--bg-surface);
+  background: var(--bg-main);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -944,6 +973,12 @@ a {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .form-note {
   margin-top: 12px;
   font-size: 0.8rem;
@@ -1080,11 +1115,11 @@ a {
   .nav-menu {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
   }
 
   .nav-link {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-secondary);
     position: relative;
@@ -1143,6 +1178,7 @@ a {
 
   .cards-grid,
   .portfolio-grid-3col,
+  .cases-gallery-grid,
   .testimonials-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;

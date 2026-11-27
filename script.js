@@ -71,11 +71,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const nome = document.getElementById('nome').value.trim();
       const empresa = document.getElementById('empresa').value.trim();
       const interesse = document.getElementById('interesse').value;
+      const faixa = document.getElementById('faixa').value;
       const mensagem = document.getElementById('mensagem').value.trim();
 
       const subject = encodeURIComponent(`Novo contato pelo site - ${interesse} (${nome})`);
       const body = encodeURIComponent(
-        `Nome: ${nome}\nEmpresa / WhatsApp: ${empresa}\nInteresse: ${interesse}\n\nMensagem:\n${mensagem}`
+        `Nome: ${nome}\nEmpresa / WhatsApp: ${empresa}\nInteresse: ${interesse}\nFaixa de investimento: ${faixa}\n\nMensagem:\n${mensagem}`
       );
 
       window.location.href = `mailto:reidecastro@gmail.com?subject=${subject}&body=${body}`;
