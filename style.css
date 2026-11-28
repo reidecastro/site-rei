@@ -1309,3 +1309,8 @@ a {
   }
   .nav-menu.active .btn { width: 100%; }
 }
+
+/* Descrição dos casos */
+.case-desc { display: flex; flex-direction: column; gap: 8px; }
+.case-desc p { font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+.case-desc strong { color: var(--text-primary); }
