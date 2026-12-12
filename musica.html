@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Música | Rei de Castro - De palco a palco digital</title>
+  <meta name="description" content="Da formação erudita ao palco underground de Campinas, festivais históricos dos anos 90, produção musical e escuta sem fronteiras. Hoje a mesma disciplina aplicada a sites e sistemas." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .timeline-wrap{margin-top:28px}
+    .timeline-details{border:none;background:transparent;text-align:center;margin-top:8px}
+    .timeline-summary{cursor:pointer;list-style:none;display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--accent,#2563eb);color:#fff !important;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;box-shadow:0 10px 25px rgba(37,99,235,.35);transition:transform .2s ease,box-shadow .2s ease}
+    .timeline-summary::-webkit-details-marker{display:none}
+    .timeline-summary::after{content:"↓";font-size:18px}
+    .timeline-details[open] .timeline-summary::after{content:"↑"}
+    .timeline-summary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,99,235,.45)}
+    .timeline-summary:active{transform:translateY(0) scale(.98)}
+    .timeline-body{padding:20px 0 0 0;text-align:left}
+    .timeline{position:relative;padding-left:22px;margin-top:18px}
+    .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,#d4a359,rgba(212,163,89,.35) 70%,var(--border,#E2E8F0))}
+    .timeline-item{position:relative;margin-bottom:26px}
+    .timeline-marker{position:absolute;left:-22px;top:20px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #d4a359;box-shadow:0 0 0 4px rgba(212,163,89,.15);z-index:2}
+    .timeline-card{border:1px solid var(--border,#E2E8F0);border-radius:12px;padding:20px;background:var(--bg-surface,#fbfbfc)}
+    .era-badge{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#b07d2a}
+    .card-location{font-size:13px;color:var(--text-secondary,#64748b)}
+    .timeline-card h3{font-size:21px;line-height:1.3;margin:8px 0 10px;color:var(--text-primary,#0f172a)}
+    .timeline-card p{font-size:15.5px;line-height:1.7;color:var(--text-secondary,#475569);margin-bottom:10px}
+    .milestone-list{list-style:none;display:grid;gap:12px;margin-top:14px}
+    .milestone-list li{background:#fff;border:1px solid var(--border,#E2E8F0);border-radius:10px;padding:14px}
+    .milestone-title{display:block;font-weight:700;margin-bottom:4px;color:var(--text-primary,#0f172a)}
+    .milestone-title span{color:#b07d2a;font-weight:500}
+    .milestone-desc{font-size:14.5px;line-height:1.65;color:var(--text-secondary,#475569)}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .tag{font-size:12.5px;background:#fff;border:1px solid var(--border,#E2E8F0);padding:4px 9px;border-radius:6px;color:var(--text-secondary,#475569)}
+    .relic-note{margin-top:14px;padding:12px 14px;background:rgba(212,163,89,.14);border:1px solid rgba(212,163,89,.35);border-radius:10px;font-size:14px}
+    .epilogue-box{margin-top:10px;border:1px solid rgba(212,163,89,.4);border-radius:12px;padding:20px;text-align:center;background:#fff}
+    .epilogue-box p{font-size:15.5px;line-height:1.7;color:var(--text-secondary,#475569)}
+    .musica-quote{max-width:660px;margin:28px auto 0;padding:16px 18px;background:var(--bg-surface,#fff);border-left:3px solid #d4a359;border-radius:0 12px 12px 0;text-align:left;font-style:italic;font-size:16px;line-height:1.6}
+    .musica-figure{margin:0}
+    .musica-foto-slot{aspect-ratio:auto;background:transparent;border:none}
+    .musica-foto{width:100%;height:auto;display:block;border-radius:12px}
+    .musica-caption{padding:12px 4px 0 4px;font-size:14px;line-height:1.5;color:var(--text-secondary,#475569)}
+    .epilogue-cta{margin-top:12px;font-weight:700;color:#b07d2a}
+    @media(max-width:640px){.timeline-card{padding:16px}.timeline-card h3{font-size:19px}}
+    /* FIX - Hero mais largo, sem buracao branco */
+.hero .container.hero-below-banner{
+  max-width: 1100px;
+}
+.hero-lead{
+  max-width: 880px !important;
+  font-size: 18px;
+  line-height: 1.65;
+}
+.musica-quote{
+  max-width: 880px !important;
+}
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Rei de Castro — voltar para a página inicial"><img src="assets/logo.png" alt="Reinaldo de Castro" class="brand-logo-img" decoding="async" /></a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Navegação principal">
+        <a href="index.html#sobre" class="nav-link">Sobre</a>
+        <a href="index.html#solucoes" class="nav-link">Serviços</a>
+        <a href="index.html#depoimentos" class="nav-link">Depoimentos</a>
+        <a href="index.html#casos" class="nav-link">Casos</a>
+        <a href="index.html#projetos" class="nav-link">Portfólio</a>
+        <a href="index.html#como-funciona" class="nav-link">Processo</a>
+        <a href="index.html#planos" class="nav-link">Planos</a>
+        <a href="index.html#contato" class="btn btn-primary btn-sm">Falar comigo</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio-musica">
+      <div class="container hero-below-banner">
+        <p class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span>Capítulo 2 — Música</p>
+        <h1 class="hero-title">De palco a palco digital.</h1>
+        <p class="hero-lead">Antes de programar, eu tocava. Da formação erudita ao rock raiz pré-internet, passando pelos festivais lendários dos anos 90 e pela cena underground de Campinas. A música me ensinou ensaio, palco, público e entrega. Hoje eu uso a mesma disciplina para colocar o seu negócio no ar.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5519981859677?text=Ol%C3%A1%20Rei%21%20Vim%20pela%20p%C3%A1gina%20de%20m%C3%BAsica%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-cta-hero" data-wa="musica-hero"><img src="assets/zap.png" alt="" aria-hidden="true" class="btn-wa-icon" /><span>Chamar no WhatsApp</span></a>
+          <a href="#ponte" class="btn btn-secondary">O que a música me ensinou</a>
+        </div>
+        <blockquote class="musica-quote">“Antes mesmo de o relógio virar para os anos 2000, eu já tinha apertado e beijado a mão do B.B. King e gritado ‘eu te amo’ para o James Hetfield.”</blockquote>
+      </div>
+    </section>
+    <section class="section bg-white" id="historia">
+      <div class="container about-grid">
+        <div>
+          <h2>Anos 90 e 2000: Campinas, palco e estrada.</h2>
+          <p class="about-text">Eu vivi a música em Campinas, em palco, com banda, com público de verdade. Não era hobby de quarto. Era ensaio, montagem, passagem de som, show.</p>
+          <p class="about-text">A Banda Pé na Areia foi essa escola. Aprendi a ler a sala, a segurar um show quando algo dava errado e a entregar, mesmo quando o equipamento falhava.</p>
+          <p class="about-text">Quando mudei para o digital, levei isso comigo: o site é o palco novo. O cliente é o público. E entrega é entrega, não importa o palco.</p>
+        </div>
+        <div class="profile-card">
+          <figure class="musica-figure">
+            <div class="media-slot musica-foto-slot zoomable" id="musica-foto-slot" role="button" tabindex="0" aria-label="Ampliar imagem: Banda Pé na Areia no palco">
+              <img src="assets/musica/musica-palco.png" alt="Reinaldo de Castro tocando guitarra no palco com a Banda Pé na Areia - clique para ampliar" class="musica-foto" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="musica-caption">Registro de época, câmera analógica — Banda Pé na Areia no palco. Clique para ampliar.</figcaption>
+          </figure>
+          <div class="stack-pills"><span>Palco</span><span>Ensaio</span><span>Público</span></div>
+          <div class="status-box">
+            <div class="status-row"><span class="status-label">Banda</span><span class="status-value">Pé na Areia</span></div>
+            <div class="status-row"><span class="status-label">Época</span><span class="status-value">Anos 90 / 2000</span></div>
+            <div class="status-row"><span class="status-label">Cidade</span><span class="status-value">Campinas / SP</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section bg-white" id="ponte">
+      <div class="container">
+        <div class="section-header"><h2>O que a música me ensinou e eu uso hoje</h2></div>
+        <div class="cards-grid">
+          <article class="service-card"><div class="icon-box" aria-hidden="true">🎸</div><h3>Ensaio = Teste</h3><p>Ninguém sobe no palco sem ensaiar. Nenhum site vai ao ar sem testar. Eu testo antes de entregar.</p></article>
+          <article class="service-card"><div class="icon-box" aria-hidden="true">🎤</div><h3>Público = Cliente</h3><p>No palco você aprende a ler a sala. No site, a ler o seu cliente. A mensagem vem antes do código.</p></article>
+          <article class="service-card"><div class="icon-box" aria-hidden="true">🎛️</div><h3>Show = Entrega</h3><p>Show não adia porque o cabo falhou. Projeto não atrasa porque deu problema. A gente resolve e entrega.</p></article>
+        </div>
+        <div class="timeline-wrap">
+          <details class="timeline-details" id="trajetoria-completa">
+            <summary class="timeline-summary">Ver minha trajetória completa</summary>
+            <div class="timeline-body">
+              <div class="timeline">
+                <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-card"><div><span class="era-badge">Abertura • Base &amp; Raízes Musicais</span><br><span class="card-location">Infância &amp; Adolescência • Era Pré-Internet</span></div><h3>Do piano clássico à pesquisa autodidata do rock raiz</h3><p>Minha relação com a música começou muito antes do primeiro ingresso de show. Filho de professora de conservatório, cresci cercado pelo piano clássico e pela disciplina erudita, mas com a curiosidade inquieta de quem precisava descobrir as origens do som por conta própria.</p><p>Em plena era pré-internet, mergulhei na pesquisa autodidata das raízes do rock — de <strong>Little Richard</strong>, <strong>Elvis Presley</strong> e <strong>Chuck Berry</strong> a <strong>Bill Haley</strong> — construindo desde cedo uma escuta livre de rótulos ou tribalismos, onde blues, jazz, reggae, música brasileira, rock e metal sempre dividiram o mesmo espaço.</p><div class="tag-cloud"><span class="tag">Piano Clássico</span><span class="tag">Conservatório</span><span class="tag">Little Richard</span><span class="tag">Chuck Berry</span><span class="tag">Elvis Presley</span><span class="tag">Bill Haley</span><span class="tag">Blues, Jazz &amp; Reggae</span></div></div></article>
+                <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-card"><div><span class="era-badge">1993 – 1994 • Os Primeiros Grandes Impactos</span><br><span class="card-location">São Paulo &amp; Campinas, SP</span></div><h3>O batismo de fogo nos estádios e nas noites históricas de Campinas</h3><p>Antes mesmo de completar a maioridade, a paixão pelos palcos me levou direto ao centro de momentos históricos da música ao vivo no Brasil:</p><ul class="milestone-list"><li><span class="milestone-title">Maio de 1993 — Metallica <span>(Nowhere Else to Roam)</span></span><p class="milestone-desc">Aos 13 anos, no Estádio Palestra Itália (Parque Antártica, SP), vivendo a energia visceral da turnê do <em>Black Album</em> e gritando “eu te amo” para James Hetfield.</p></li><li><span class="milestone-title">1993 / 1994 — Junta Tribo 1 e 2 <span>(Unicamp, Campinas)</span></span><p class="milestone-desc">No epicentro da renovação da música brasileira dos anos 90, vendo de perto o nascimento e a explosão de <strong>Chico Science &amp; Nação Zumbi</strong>, <strong>Racionais MC’s</strong>, <strong>Raimundos</strong>, <strong>Sepultura</strong>, <strong>Ratos de Porão</strong> e <strong>Planet Hemp</strong>.</p></li><li><span class="milestone-title">~1993 / 1994 — Pachá Campinas <span>(Angra &amp; B.B. King)</span></span><p class="milestone-desc">Do virtuosismo do <strong>Angra</strong> ao encontro inesquecível com o mestre <strong>B.B. King</strong> — noite em que apertei e beijei a mão de uma das maiores lendas do blues.</p></li><li><span class="milestone-title">Janeiro de 1994 — Hollywood Rock 1994 <span>(Estádio do Morumbi, SP)</span></span><p class="milestone-desc">A experiência dos megaeventos de estádio diante de nomes como <strong>Robert Plant</strong>, <strong>Sepultura</strong>, <strong>Aerosmith</strong>, <strong>Live</strong>, <strong>Ugly Kid Joe</strong>, <strong>Titãs</strong>, <strong>Poison</strong> e <strong>Jorge Ben Jor</strong>.</p></li></ul><div class="relic-note"><strong>Relíquia guardada:</strong> A palheta usada por B.B. King naquela noite na Pachá continua guardada até hoje.</div></div></article>
+                <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-card"><div><span class="era-badge">1994 – 1998+ • A Era dos Festivais &amp; A Cena Regional</span><br><span class="card-location">Pacaembu, Ibirapuera &amp; Underground de Campinas</span></div><h3>Maratona de festivais e a transição da pista para os palcos locais</h3><p>Na segunda metade dos anos 90, a música deixou de ser apenas plateia para virar rotina de vida — dos dois lados da grade:</p><ul class="milestone-list"><li><span class="milestone-title">Todos os Monsters of Rock dos Anos 90 <span>(1994, 1995, 1996 e 1998)</span></span><p class="milestone-desc">Presença em todas as edições clássicas no Pacaembu e no Ibirapuera, assistindo ao vivo a lendas como <strong>Kiss</strong>, <strong>Black Sabbath</strong>, <strong>Ozzy Osbourne</strong>, <strong>Iron Maiden</strong>, <strong>Motörhead</strong>, <strong>Slayer</strong>, <strong>Megadeth</strong>, <strong>Faith No More</strong>, <strong>Alice Cooper</strong>, <strong>Dream Theater</strong>, <strong>Manowar</strong>, <strong>Helloween</strong> e <strong>King Diamond</strong>.</p></li><li><span class="milestone-title">Skol Rock <span>(1997 / 1998)</span></span><p class="milestone-desc">Presença no circuito do festival (com etapa marcante em Campinas e grandes atrações como <strong>Bruce Dickinson</strong>, <strong>Scorpions</strong>, <strong>Dio</strong>, <strong>Queensrÿche</strong> e <strong>Charlie Brown Jr.</strong>).</p></li><li><span class="milestone-title">Do Chão da Pista aos Palcos Locais <span>(Campinas e Região)</span></span><p class="milestone-desc">Em Campinas, a entrega era total: de marcar presença em qualquer show independente de esquina a subir nos palcos da <strong>Concha Acústica do Taquaral</strong>, da <strong>Unicamp</strong> e das <strong>festas universitárias</strong>, integrando e liderando bandas próprias da cena regional e conquistando um respeito que permanece vivo entre quem acompanhou aquela época.</p></li></ul></div></article>
+                <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-card"><div><span class="era-badge">Anos 2000 • A Canção Brasileira e os Shows Solo</span><br><span class="card-location">Turnês Nacionais &amp; Shows Solo</span></div><h3>Poesia, arranjo e a riqueza rítmica da música brasileira contemporânea</h3><p>Com a virada do século, o ritmo frenético dos grandes festivais deu lugar à busca pela poesia, pelo arranjo e pela riqueza rítmica da música brasileira contemporânea, acompanhando apresentações marcantes de <strong>Tribalistas</strong> (turnê histórica do primeiro álbum), <strong>Marisa Monte</strong>, <strong>Lenine</strong>, <strong>Zeca Baleiro</strong> e <strong>Paulinho Moska</strong>.</p><div class="tag-cloud"><span class="tag">Tribalistas</span><span class="tag">Marisa Monte</span><span class="tag">Lenine</span><span class="tag">Zeca Baleiro</span><span class="tag">Paulinho Moska</span><span class="tag">Canção Brasileira</span></div></div></article>
+                <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-card"><div><span class="era-badge">Pós-2010 até Hoje • Professor, Produtor e Escuta Madura</span><br><span class="card-location">Campinas, Litoral Paulista &amp; Estúdio Pessoal</span></div><h3>Quando a febre da juventude dá lugar ao ouvido clínico e respeitoso</h3><p>Passada a febre da juventude, a relação com o palco amadureceu: o entusiasmo do fã deu espaço ao ouvido atento do <strong>músico, professor e produtor</strong>.</p><ul class="milestone-list"><li><span class="milestone-title">Reencontros Simbólicos &amp; Clássicos do Rock Nacional</span><p class="milestone-desc">Rever <strong>Raimundos</strong> e <strong>Planet Hemp</strong> já consagrados décadas depois do <em>Junta Tribo</em>, além de apresentações memoráveis de <strong>Paralamas do Sucesso</strong> e <strong>Titãs</strong>.</p></li><li><span class="milestone-title">Cauby Peixoto — Clube Fonte São Paulo <span>(Campinas)</span></span><p class="milestone-desc">Vivência histórica na própria cidade diante de uma das maiores lendas da era de ouro da música brasileira.</p></li><li><span class="milestone-title">Produção Vocal &amp; Pop <span>(Rouge / Fantine)</span></span><p class="milestone-desc">Experiências ligadas à produção musical e pop de alto nível, com destaque para <strong>Fantine (Rouge)</strong>, enxergando a engenharia vocal, o arranjo e o palco por dentro do ofício.</p></li></ul></div></article>
+              </div>
+              <div class="epilogue-box"><h3>Hoje: no silêncio do quarto, acompanhado por uma playlist de respeito</h3><p>Atualmente, a música segue viva de forma mais introspectiva, seletiva e pessoal — honrando uma caminhada de quem não apenas assistiu à história acontecer, mas também subiu ao palco, ensinou, produziu e fez parte dela.</p><p class="epilogue-cta">• E a história continua •</p></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="contato-musica">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Gostou do palco? Vamos para o seu projeto.</h2>
+          <p>Se você quer um site, um CRM ou uma automação com a mesma disciplina de quem já subiu no palco, fala comigo.</p>
+          <div class="direct-channels">
+            <a href="https://wa.me/5519981859677?text=Ol%C3%A1%20Rei%21%20Vim%20pela%20p%C3%A1gina%20de%20m%C3%BAsica%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="channel-card whatsapp-highlight" data-wa="musica-contato"><div><strong>WhatsApp</strong><span>(19) 98185-9677</span></div><span class="arrow">→</span></a>
+            <a href="index.html" class="channel-card"><div><strong>Voltar</strong><span>Ver o site principal</span></div><span class="arrow">→</span></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form-musica" novalidate>
+          <h3>Resumo rápido</h3>
+          <div class="form-group"><label for="nome-musica">Seu nome</label><input type="text" id="nome-musica" name="nome" autocomplete="name" placeholder="Como posso te chamar?" required /></div>
+          <div class="form-group"><label for="empresa-musica">Empresa ou WhatsApp</label><input type="text" id="empresa-musica" name="empresa" autocomplete="organization" placeholder="Empresa ou (19) 99999-9999" required /></div>
+          <div class="form-group"><label for="mensagem-musica">O que você precisa resolver?</label><textarea id="mensagem-musica" name="mensagem" rows="3" placeholder="Descreva em poucas linhas" required></textarea></div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary btn-full" id="submit-btn-musica">Enviar mensagem</button></div>
+          <p class="form-note" id="form-feedback-musica" role="status" aria-live="polite">Sua mensagem chega direto para mim.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2027 <strong>Reinaldo de Castro</strong> • Campinas/SP</p>
+      <div class="footer-links"><a href="index.html">Início</a><a href="index.html#solucoes">O que faço</a><a href="index.html#casos">Casos</a><a href="index.html#projetos">Portfólio</a><a href="index.html#contato">Contato</a></div>
+    </div>
+  </footer>
+  <a href="https://wa.me/5519981859677?text=Ol%C3%A1%20Rei%21%20Vim%20pela%20p%C3%A1gina%20de%20m%C3%BAsica%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Falar no WhatsApp com Reinaldo de Castro" data-wa="musica-flutuante"><img src="assets/zap.png" alt="" aria-hidden="true" class="floating-wa-img" /></a>
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      var form = document.getElementById('contact-form-musica');
+      if(form){
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          var nome = document.getElementById('nome-musica').value.trim();
+          var empresa = document.getElementById('empresa-musica').value.trim();
+          var msg = document.getElementById('mensagem-musica').value.trim();
+          var feedback = document.getElementById('form-feedback-musica');
+          if(!nome || !empresa || !msg){
+            if(feedback){
+              feedback.textContent = 'Preencha nome, empresa/WhatsApp e mensagem para enviar.';
+              feedback.className = 'form-note is-error';
+            }
+            return;
+          }
+          var texto = 'Olá Rei! Vim pela página de música. Sou ' + nome + ' (' + empresa + '). ' + msg;
+          window.open('https://wa.me/5519981859677?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer');
+          if(feedback){
+            feedback.textContent = 'Abrindo seu WhatsApp com a mensagem pronta. Obrigado, ' + nome + '!';
+            feedback.className = 'form-note is-ok';
+          }
+          form.reset();
+        });
+      }
+      var fotoSlot = document.getElementById('musica-foto-slot');
+      if(fotoSlot){
+        var abrirFoto = function(){
+          var lb = document.querySelector('.lb');
+          if(!lb) return;
+          var lbImg = lb.querySelector('img');
+          var fotoImg = fotoSlot.querySelector('img');
+          if(lbImg && fotoImg){
+            lbImg.src = fotoImg.src;
+            lbImg.alt = fotoImg.alt;
+          }
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden','false');
+        };
+        fotoSlot.addEventListener('click', abrirFoto);
+        fotoSlot.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrirFoto(); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
